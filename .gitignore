@@ -1,0 +1,14 @@
+# Node dependencies
+node_modules/
+
+# Environment variables containing secrets
+.env
+.env.*
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
