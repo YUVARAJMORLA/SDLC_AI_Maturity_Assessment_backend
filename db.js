@@ -15,8 +15,12 @@ function getPool() {
   if (!global.pgPool) {
     const connectionUri = process.env.DATABASE_URL;
     if (connectionUri) {
-      global.pgPool = new Pool({ connectionString: connectionUri });
+      global.pgPool = new Pool({
+        connectionString: connectionUri,
+        ssl: connectionUri.includes('localhost') || connectionUri.includes('127.0.0.1') ? false : { rejectUnauthorized: false }
+      });
     } else {
+      const isLocalhost = (process.env.PGHOST || 'localhost') === 'localhost' || (process.env.PGHOST || '').includes('127.0.0.1');
       global.pgPool = new Pool({
         host:     process.env.PGHOST     || 'localhost',
         port:     parseInt(process.env.PGPORT || '5432'),
@@ -26,6 +30,7 @@ function getPool() {
         max: 10,
         idleTimeoutMillis: 30000,
         connectionTimeoutMillis: 2000,
+        ssl: isLocalhost ? false : { rejectUnauthorized: false }
       });
     }
   }
